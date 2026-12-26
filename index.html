@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location Share</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:30px">
+
+<h2>अपनी Location शेयर करें</h2>
+
+<p>लोकेशन शेयर करने के लिए नीचे बटन दबाएँ।</p>
+
+<button onclick="getLocation()" style="padding:15px">
+Allow Location
+</button>
+
+<p id="result"></p>
+
+<script>
+function getLocation() {
+  if (!navigator.geolocation) {
+    alert("Location उपलब्ध नहीं है");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      let link = "https://www.google.com/maps?q=" + lat + "," + lon;
+
+      document.getElementById("result").innerHTML =
+        "Location मिल गई!<br><br>" +
+        "<a href='" + link + "' target='_blank'>Google Maps पर देखें</a><br><br>" +
+        "<button onclick='shareLocation()'>Share Location</button>";
+
+      window.locationLink = link;
+    },
+    function() {
+      alert("Location permission नहीं मिली।");
+    },
+    {enableHighAccuracy:true}
+  );
+}
+
+function shareLocation() {
+  if (navigator.share) {
+    navigator.share({
+      title:"My Location",
+      url:window.locationLink
+    });
+  } else {
+    prompt("इस लिंक को कॉपी करके भेजें:",window.locationLink);
+  }
+}
+</script>
+
+</body>
+</html>
